@@ -507,6 +507,8 @@
     opacity: 0; transform: translateY(8px);
     transition: 0.5s var(--ease);
     z-index: 2;
+    max-width: calc(100% - 2.4rem);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
   }
   .strip-item:hover::after { opacity: 1; transform: translateY(0); }
 
@@ -851,6 +853,65 @@
     font-size: 0.7rem;
   }
 
+  /* ============ DESCRIPTION MODAL (photo uploads) ============ */
+  .desc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background: rgba(10, 25, 49, 0.95);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+  }
+  .desc-modal.on {
+    display: flex;
+    opacity: 1;
+  }
+  .desc-box {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    padding: 2.5rem 2.5rem 2rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s var(--ease);
+  }
+  .desc-modal.on .desc-box {
+    transform: translateY(0);
+  }
+  .desc-box h3 {
+    font-family: var(--serif);
+    color: var(--gold-bright);
+    margin-bottom: 0.3rem;
+    font-size: 1.5rem;
+  }
+  .desc-box > p {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    margin-bottom: 1.4rem;
+  }
+  .desc-preview {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    margin-bottom: 1.4rem;
+    background: var(--ink);
+  }
+  .desc-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   /* ============ RESPONSIVE ============ */
   @media (max-width: 1080px) {
     .testi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -911,6 +972,10 @@
       width: 22px;
       height: 22px;
     }
+
+    /* Description modal tweaks */
+    .desc-box { padding: 2rem 1.5rem 1.5rem; }
+    .desc-box h3 { font-size: 1.3rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -920,9 +985,11 @@
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
 
-  /* ============ DELETE BUTTON — ALWAYS VISIBLE ON TOUCH DEVICES ============ */
+  /* ============ TOUCH DEVICES ============ */
   @media (hover: none) {
     .delete-btn { opacity: 1; }
+    /* Make the photo description always visible on touch devices */
+    .strip-item::after { opacity: 1; transform: translateY(0); }
   }
 </style>
 </head>
@@ -1422,6 +1489,28 @@
   </div>
 </div>
 
+<!-- ================= PHOTO DESCRIPTION MODAL ================= -->
+<div class="desc-modal" id="descModal">
+  <div class="desc-box">
+    <h3>Describe this photo</h3>
+    <p id="descProgress">Photo 1 of 1</p>
+
+    <div class="desc-preview">
+      <img id="descPreviewImg" src="" alt="Upload preview">
+    </div>
+
+    <div class="auth-field">
+      <label for="descInput">Description <span style="text-transform:none;letter-spacing:0;">(optional)</span></label>
+      <input type="text" id="descInput" placeholder="e.g. Master bathroom renovation, Nakuru" maxlength="80" autocomplete="off">
+    </div>
+
+    <div class="auth-actions">
+      <button class="btn btn-ghost" id="descSkip">Skip</button>
+      <button class="btn" id="descConfirm">Add Photo</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= HIDDEN FILE INPUT ================= -->
 <input type="file" id="projectUpload" accept="image/*" multiple style="display: none;">
 
@@ -1483,6 +1572,14 @@
   
   // Call Button
   var callButton    = document.getElementById('callButton');
+
+  // Description Modal (photo uploads)
+  var descModal      = document.getElementById('descModal');
+  var descPreviewImg = document.getElementById('descPreviewImg');
+  var descInput      = document.getElementById('descInput');
+  var descProgress   = document.getElementById('descProgress');
+  var descConfirm    = document.getElementById('descConfirm');
+  var descSkip       = document.getElementById('descSkip');
 
   /* --- HEADER --- */
   function onScroll() {
@@ -1793,9 +1890,9 @@
       if (typeof item === 'string') {
         var stableId = 'legacy-' + item.length + '-' + item.slice(-24);
         createGalleryItem(item, 'Uploaded Project', stableId, true);
-        migrated.push({ id: stableId, src: item });
+        migrated.push({ id: stableId, src: item, label: 'Uploaded Project' });
       } else {
-        createGalleryItem(item.src, 'Uploaded Project', item.id, true);
+        createGalleryItem(item.src, item.label || 'Uploaded Project', item.id, true);
         migrated.push(item);
       }
     });
@@ -1859,10 +1956,87 @@
     });
   })();
 
+  /* ============================================================
+     PHOTO DESCRIPTION MODAL — lets the user label each upload
+     ============================================================ */
+  var uploadQueue = [];
+  var queueIndex  = 0;
+
+  function showDescModal(src, index, total) {
+    descPreviewImg.src = src;
+    descInput.value = '';
+    descProgress.textContent = 'Photo ' + (index + 1) + ' of ' + total;
+    descModal.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { descInput.focus(); }, 120);
+  }
+
+  function closeDescModal() {
+    descModal.classList.remove('on');
+    document.body.style.overflow = '';
+    descPreviewImg.src = '';
+  }
+
+  function saveGalleryItem(src, label) {
+    var uniqueId = Date.now().toString() + '-' + Math.random().toString(36).substring(2, 9);
+    createGalleryItem(src, label || 'Uploaded Project', uniqueId, true);
+
+    try {
+      var currentSaved = JSON.parse(localStorage.getItem('jobsCrestGallery') || '[]');
+      currentSaved.push({ id: uniqueId, src: src, label: label || 'Uploaded Project' });
+      localStorage.setItem('jobsCrestGallery', JSON.stringify(currentSaved));
+    } catch (err) {
+      alert('Could not save this photo — browser storage is full. ' +
+            'Delete some older uploads and try again.');
+    }
+  }
+
+  function processNextInQueue() {
+    if (queueIndex >= uploadQueue.length) {
+      uploadQueue = [];
+      queueIndex = 0;
+      closeDescModal();
+      return;
+    }
+
+    // Skip files that failed to read
+    if (!uploadQueue[queueIndex].src) {
+      queueIndex++;
+      return processNextInQueue();
+    }
+
+    showDescModal(uploadQueue[queueIndex].src, queueIndex, uploadQueue.length);
+  }
+
+  function finishCurrentPhoto(label) {
+    var item = uploadQueue[queueIndex];
+    if (!item) { closeDescModal(); return; }
+    if (item.src) saveGalleryItem(item.src, label);
+    queueIndex++;
+    processNextInQueue();
+  }
+
+  descConfirm.addEventListener('click', function () {
+    finishCurrentPhoto(descInput.value.trim() || 'Uploaded Project');
+  });
+
+  descSkip.addEventListener('click', function () {
+    finishCurrentPhoto('Uploaded Project');
+  });
+
+  descInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      descConfirm.click();
+    }
+  });
+
   /* --- Upload handler (after login) --- */
   projectUpload.addEventListener('change', function (e) {
     var files = e.target.files;
-    if (!files.length) return;
+    if (!files.length) { e.target.value = ''; return; }
+
+    uploadQueue = [];
+    queueIndex = 0;
 
     Array.from(files).forEach(function (file) {
       if (!file.type.startsWith('image/')) return;
@@ -1872,34 +2046,41 @@
         return;
       }
 
-      var reader = new FileReader();
-
-      reader.onload = function (event) {
-        var src = event.target.result;
-        var uniqueId = Date.now().toString() + '-' + Math.random().toString(36).substring(2, 9);
-
-        createGalleryItem(src, 'Uploaded Project', uniqueId, true);
-
-        try {
-          var currentSaved = JSON.parse(localStorage.getItem('jobsCrestGallery') || '[]');
-          currentSaved.push({ id: uniqueId, src: src });
-          localStorage.setItem('jobsCrestGallery', JSON.stringify(currentSaved));
-        } catch (err) {
-          alert('Could not save this photo — browser storage is full. ' +
-                'Delete some older uploads and try again.');
-        }
-      };
-
-      reader.readAsDataURL(file);
+      uploadQueue.push({ file: file, src: null });
     });
 
     e.target.value = '';
+
+    if (!uploadQueue.length) return;
+
+    // Read each file into a data URL, then walk the queue one by one
+    var total = uploadQueue.length;
+    var loaded = 0;
+
+    uploadQueue.forEach(function (item) {
+      var reader = new FileReader();
+
+      reader.onload = function (event) {
+        item.src = event.target.result;
+        loaded++;
+        if (loaded === total) processNextInQueue();
+      };
+
+      reader.onerror = function () {
+        loaded++;
+        if (loaded === total) processNextInQueue();
+      };
+
+      reader.readAsDataURL(item.file);
+    });
   });
 
-  /* --- ESCAPE KEY: lightbox + auth modal --- */
+  /* --- ESCAPE KEY: description modal + lightbox + auth modal --- */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (lightbox.classList.contains('on')) {
+    if (descModal.classList.contains('on')) {
+      finishCurrentPhoto('Uploaded Project');
+    } else if (lightbox.classList.contains('on')) {
       closeLightbox();
     } else if (authModal.classList.contains('on')) {
       closeAuthModal();
