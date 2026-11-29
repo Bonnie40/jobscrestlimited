@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job's Crest Holdings Limited — Plumbing · Solar · Painting · Digital</title>
-<meta name="description" content="Job's Crest Holdings Limited — a private practice in home craft and digital engineering. Plumbing, solar, painting, app and web development, executed with precision.">
+<title>Job's Crest Holdings Limited — General Supplies · Plumbing · Solar · Painting · Digital</title>
+<meta name="description" content="Job's Crest Holdings Limited — general supplies, home craft, and digital engineering. Plumbing, solar, painting, app and web development, executed with precision.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -73,6 +73,25 @@
   h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
   em { font-style: italic; color: var(--gold-bright); }
   p { color: var(--cream-dim); font-size: 1.02rem; }
+
+  /* ============ PRIMARY SERVICE BADGE ============ */
+  .primary-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 0.35rem 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 0 0 1px var(--gold-bright) inset;
+  }
+
+  /* Highlight the primary service row */
+  article#general-supplies { border-top-color: var(--gold); }
 
   /* ============ BUTTONS ============ */
   .btn {
@@ -1030,8 +1049,8 @@
     <span class="eyebrow reveal">Building Today · Investing Tomorrow</span>
     <h1 class="reveal">The Art of a <em>Refined</em> Home.</h1>
     <p class="lead reveal">
-      Plumbing, solar engineering, fine painting, and digital solutions — executed with the precision of a
-      craftsman and the discretion of a private atelier.
+      General supplies, plumbing, solar engineering, fine painting, and digital solutions — executed with the
+      precision of a craftsman and the discretion of a private atelier.
     </p>
     <div class="hero-actions reveal">
       <a href="#services" class="btn"><span>Explore Our Crafts</span><span class="arrow">→</span></a>
@@ -1046,20 +1065,20 @@
   </div>
 
   <div class="hero-index wrap">
-    <a href="#plumbing" data-goto="plumbing"><b>01</b> Plumbing</a>
-    <a href="#solar" data-goto="solar"><b>02</b> Solar</a>
-    <a href="#painting" data-goto="painting"><b>03</b> Painting</a>
-    <a href="#app-development" data-goto="app-development"><b>04</b> Application</a>
-    <a href="#web-development" data-goto="web-development"><b>05</b> Website</a>
+    <a href="#general-supplies" data-goto="general-supplies"><b>01</b> Supplies</a>
+    <a href="#plumbing" data-goto="plumbing"><b>02</b> Plumbing</a>
+    <a href="#solar" data-goto="solar"><b>03</b> Solar</a>
+    <a href="#painting" data-goto="painting"><b>04</b> Painting</a>
+    <a href="#app-development" data-goto="app-development"><b>05</b> Application</a>
+    <a href="#web-development" data-goto="web-development"><b>06</b> Website</a>
   </div>
 </section>
 
 <!-- ================= MARQUEE ================= -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Precision Plumbing</span><span>Solar Engineering</span><span>Fine Finishes</span><span>Software Engineering</span><span>Digital Design</span>
-    <span>Precision Plumbing</span><span>Solar Engineering</span><span>Fine Finishes</span><span>Software Engineering</span><span>Digital Design</span>
-    <span>Precision Plumbing</span><span>Solar Engineering</span><span>Fine Finishes</span><span>Software Engineering</span><span>Digital Design</span>
+    <span>General Supplies</span><span>Precision Plumbing</span><span>Solar Engineering</span><span>Fine Finishes</span><span>Software Engineering</span><span>Digital Design</span>
+    <span>General Supplies</span><span>Precision Plumbing</span><span>Solar Engineering</span><span>Fine Finishes</span><span>Software Engineering</span><span>Digital Design</span>
   </div>
 </div>
 
@@ -1068,13 +1087,45 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Our Disciplines</span>
-      <h2>Five crafts. One standard of <em>excellence</em>.</h2>
+      <h2>Six disciplines. One standard of <em>excellence</em>.</h2>
     </div>
 
-    <!-- SERVICE 01 — PLUMBING -->
-    <article class="service reveal" id="plumbing">
+    <!-- SERVICE 01 — GENERAL SUPPLIES (PRIMARY) -->
+    <article class="service reveal" id="general-supplies">
       <div class="service-media">
         <span class="num">01</span>
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=80" alt="Warehouse of general supplies" class="js-main">
+      </div>
+      <div class="service-body">
+        <span class="primary-badge">Primary Service</span>
+        <span class="eyebrow">General Supplies</span>
+        <h3>Sourced with care, <em>delivered</em> with certainty.</h3>
+        <p>The backbone of our practice. From construction materials and hardware to office, household and industrial essentials, we source, procure and deliver quality supplies — on time, every time.</p>
+        <ul class="feature-list">
+          <li>Construction materials &amp; hardware</li>
+          <li>Office, household &amp; industrial consumables</li>
+          <li>Bulk procurement &amp; scheduled delivery</li>
+          <li>Vendor sourcing &amp; quality assurance</li>
+        </ul>
+        <div class="thumbs">
+          <button class="active" data-main="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=80" aria-label="View warehouse supplies photo">
+            <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=200&q=60" alt="">
+          </button>
+          <button data-main="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80" aria-label="View packaged supplies photo">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=200&q=60" alt="">
+          </button>
+          <button data-main="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=1400&q=80" aria-label="View supply boxes photo">
+            <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=200&q=60" alt="">
+          </button>
+        </div>
+        <a href="#contact" class="link-underline" data-service="General Supplies">Request Supplies <span>→</span></a>
+      </div>
+    </article>
+
+    <!-- SERVICE 02 — PLUMBING -->
+    <article class="service reveal" id="plumbing">
+      <div class="service-media">
+        <span class="num">02</span>
         <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80" alt="Elegant bathroom plumbing" class="js-main">
       </div>
       <div class="service-body">
@@ -1101,10 +1152,10 @@
       </div>
     </article>
 
-    <!-- SERVICE 02 — SOLAR -->
+    <!-- SERVICE 03 — SOLAR -->
     <article class="service reveal" id="solar">
       <div class="service-media">
-        <span class="num">02</span>
+        <span class="num">03</span>
         <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80" alt="Solar panel installation" class="js-main">
       </div>
       <div class="service-body">
@@ -1131,10 +1182,10 @@
       </div>
     </article>
 
-    <!-- SERVICE 03 — PAINTING -->
+    <!-- SERVICE 04 — PAINTING -->
     <article class="service reveal" id="painting">
       <div class="service-media">
-        <span class="num">03</span>
+        <span class="num">04</span>
         <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1400&q=80" alt="Refined interior painting" class="js-main">
       </div>
       <div class="service-body">
@@ -1161,10 +1212,10 @@
       </div>
     </article>
 
-    <!-- SERVICE 04 — APPLICATION DEVELOPMENT -->
+    <!-- SERVICE 05 — APPLICATION DEVELOPMENT -->
     <article class="service reveal" id="app-development">
       <div class="service-media">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="Elegant app interface design" class="js-main">
       </div>
       <div class="service-body">
@@ -1191,10 +1242,10 @@
       </div>
     </article>
 
-    <!-- SERVICE 05 — WEBSITE DEVELOPMENT -->
+    <!-- SERVICE 06 — WEBSITE DEVELOPMENT -->
     <article class="service reveal" id="web-development">
       <div class="service-media">
-        <span class="num">05</span>
+        <span class="num">06</span>
         <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80" alt="Web development workspace" class="js-main">
       </div>
       <div class="service-body">
@@ -1234,12 +1285,12 @@
       <span class="eyebrow">The Atelier</span>
       <h2>A private practice in <em>home craft</em> &amp; <em>digital engineering</em>.</h2>
       <p>
-        Job's Crest Holdings Limited is a small, deliberately selective studio of licensed tradespeople and software engineers —
-        plumbers, solar experts, decorative painters, and developers — working under one roof. Fewer
-        clients, deeper attention, obsessively finished work.
+        Job's Crest Holdings Limited is a small, deliberately selective studio of licensed tradespeople, general
+        suppliers, and software engineers — plumbers, solar experts, decorative painters, procurement specialists,
+        and developers — working under one roof. Fewer clients, deeper attention, obsessively finished work.
       </p>
       <p>
-        Since 2009 we've quietly maintained homes and built digital platforms for architects, collectors, and private
+        Since 2009 we've quietly supplied, maintained, and built for architects, collectors, and private
         clients across the region. Our work is rarely photographed. It's simply lived in.
       </p>
       <div class="stat-row">
@@ -1264,6 +1315,9 @@
     
     <div class="strip-grid reveal" id="galleryGrid">
       <!-- Static initial projects -->
+      <div class="strip-item" data-label="General Supplies">
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" alt="General supplies" class="js-lb">
+      </div>
       <div class="strip-item" data-label="Plumbing">
         <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Plumbing detail" class="js-lb">
       </div>
@@ -1408,7 +1462,7 @@
       <h2>Let's discuss your <em>project</em>.</h2>
       <p>
         Every project begins with a private site visit or a discovery call. Tell us
-        about your space or your software needs, and we'll respond within one business day.
+        about your space, your supply needs, or your software requirements — and we'll respond within one business day.
       </p>
       
       <div class="contact-details">
@@ -1448,6 +1502,7 @@
     </a>
     <p>© 2025 Job's Crest Holdings Limited. All rights reserved.</p>
     <ul class="foot-links">
+      <li><a href="#general-supplies">Supplies</a></li>
       <li><a href="#plumbing">Plumbing</a></li>
       <li><a href="#solar">Solar</a></li>
       <li><a href="#painting">Painting</a></li>
